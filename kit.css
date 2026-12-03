@@ -1,0 +1,104 @@
+/* Лапа · мини-дизайн-система: только оболочка витрины. Сами компоненты стилизуют components.css и proto.css. */
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.ds { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; background: var(--c-bg); }
+
+/* Навигация по разделам */
+.ds-nav { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5) var(--sp-3); border-right: 1px solid var(--c-border); background: var(--c-surface); overflow-y: auto; }
+.ds-brand { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-2); color: var(--c-text); text-decoration: none; font-weight: var(--fw-bold); font-size: var(--fs-lg); line-height: 18px; }
+.ds-brand small { display: block; font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--c-text-muted); line-height: 14px; }
+.ds-brand .sidebar__logo .icon { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.ds-nav nav { display: flex; flex-direction: column; gap: 2px; }
+.ds-nav nav a { display: block; padding: 6px var(--sp-3); border-radius: var(--r-md); color: var(--c-text-secondary); text-decoration: none; font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--fw-medium); }
+.ds-nav nav a:hover { background: var(--c-surface-sunken); color: var(--c-text); }
+.ds-nav nav a.is-active { background: var(--c-primary-50); color: var(--c-primary-700); }
+.ds-nav__foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3) var(--sp-3) 0; border-top: 1px solid var(--c-border); font-size: var(--fs-sm); }
+.ds-nav__foot a { color: var(--c-primary-700); text-decoration: none; font-weight: var(--fw-medium); }
+.ds-nav__foot a:hover { text-decoration: underline; }
+.ds a:focus-visible, .ds button:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+/* Шапка */
+.ds-main { padding: var(--sp-10) var(--sp-10) var(--sp-12); max-width: 1320px; }
+.ds-head { padding-bottom: var(--sp-8); border-bottom: 1px solid var(--c-border); }
+.ds-eyebrow { font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: .04em; text-transform: uppercase; color: var(--c-primary-700); }
+.ds-head h1 { margin-top: var(--sp-2); font-size: 40px; line-height: 48px; font-weight: var(--fw-bold); letter-spacing: -.02em; }
+.ds-lead { margin-top: var(--sp-3); max-width: 720px; font-size: var(--fs-lg); line-height: var(--lh-lg); color: var(--c-text-secondary); }
+.ds-facts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+.ds-facts span { padding: 6px var(--sp-3); border: 1px solid var(--c-border); border-radius: var(--r-full); background: var(--c-surface); font-size: var(--fs-sm); color: var(--c-text-secondary); }
+.ds-facts b { color: var(--c-text); font-weight: var(--fw-semibold); }
+
+/* Разделы */
+.ds-section { padding: var(--sp-10) 0 var(--sp-2); border-bottom: 1px solid var(--c-border); display: flex; flex-direction: column; gap: var(--sp-4); }
+.ds-section:last-of-type { border-bottom: 0; }
+.ds-section h2 { font-size: var(--fs-2xl); line-height: var(--lh-2xl); font-weight: var(--fw-bold); }
+.ds-section h3 { margin-top: var(--sp-2); font-size: var(--fs-md); line-height: var(--lh-md); font-weight: var(--fw-semibold); }
+.ds-desc { max-width: 760px; color: var(--c-text-secondary); }
+.ds-desc code, .ds-swatch code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.ds-row { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: flex-start; }
+.ds-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.ds-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
+.ds-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+
+/* Карточка примера */
+.ds-demo { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--c-border); border-radius: var(--r-xl); background: var(--c-surface); min-width: 0; }
+.ds-demo--wide { width: 100%; }
+.ds-demo__label { font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-semibold); letter-spacing: .04em; text-transform: uppercase; color: var(--c-text-muted); }
+.ds-demo__body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3); min-width: 0; }
+.ds-demo__body > * { min-width: 0; }
+.ds-demo .entity, .ds-demo .summary, .ds-demo .panel:not([style*="width"]) { width: 100%; }
+.ds-demo .summary.panel, .ds-demo > .ds-demo__body > .panel { box-shadow: none; }
+.ds-frame { width: 100%; border: 1px solid var(--c-border); border-radius: var(--r-lg); overflow: hidden; }
+
+/* Состояния кнопок */
+.ds-states { display: grid; grid-template-columns: 120px repeat(4, max-content); gap: var(--sp-4) var(--sp-8); align-items: center; padding: var(--sp-5); border: 1px solid var(--c-border); border-radius: var(--r-xl); background: var(--c-surface); }
+.ds-states__name { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-text-secondary); }
+
+/* Цвета */
+.ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+.ds-swatch { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 0 0 var(--sp-3); border: 1px solid var(--c-border); border-radius: var(--r-lg); background: var(--c-surface); font: inherit; font-size: var(--fs-sm); line-height: var(--lh-sm); text-align: left; color: var(--c-text); cursor: pointer; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.ds-swatch:hover { border-color: var(--c-border-strong); box-shadow: var(--shadow-md); }
+.ds-swatch i { display: block; width: 100%; height: 56px; margin-bottom: var(--sp-2); border-bottom: 1px solid var(--c-border); }
+.ds-swatch > b, .ds-swatch > code, .ds-swatch > span, .ds-swatch > small { padding: 0 var(--sp-3); }
+.ds-swatch b { font-weight: var(--fw-semibold); }
+.ds-swatch code { color: var(--c-text-secondary); }
+.ds-swatch span { color: var(--c-text-muted); font-size: var(--fs-xs); }
+.ds-swatch small { color: var(--c-text-muted); font-size: var(--fs-xs); line-height: var(--lh-xs); }
+.ds-sem { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.ds-sem__col { display: flex; flex-direction: column; gap: var(--sp-2); }
+.ds-sem__title { font-weight: var(--fw-semibold); }
+.ds-sem .ds-swatch i { height: 36px; }
+
+/* Типографика */
+.ds-type { border: 1px solid var(--c-border); border-radius: var(--r-xl); background: var(--c-surface); }
+.ds-type__row { display: grid; grid-template-columns: 160px 1fr; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--c-border); }
+.ds-type__row:first-child { border-top: 0; }
+.ds-type__meta { display: flex; flex-direction: column; font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--c-text-muted); }
+.ds-type__meta b { color: var(--c-text); font-size: var(--fs-sm); }
+
+/* Отступы, радиусы, тени */
+.ds-meter { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: var(--fs-xs); color: var(--c-text-muted); }
+.ds-meter b { color: var(--c-text); font-weight: var(--fw-semibold); }
+.ds-meter > i { display: block; background: var(--c-primary-200); border-radius: 2px; }
+.ds-meter > i.ds-radius { width: 56px; height: 56px; background: var(--c-primary-50); border: 2px solid var(--c-primary-600); }
+.ds-meter > i.ds-shadow { width: 96px; height: 56px; background: var(--c-surface); border-radius: var(--r-lg); }
+
+/* Иконки */
+.ds-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--sp-2); }
+.ds-icon { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-4) var(--sp-2) var(--sp-3); border: 1px solid var(--c-border); border-radius: var(--r-lg); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--fs-xs); cursor: pointer; transition: border-color .15s, color .15s; }
+.ds-icon span { color: var(--c-text-muted); }
+.ds-icon:hover { border-color: var(--c-primary-600); color: var(--c-primary-700); }
+
+/* Отдельные компоненты вне экрана */
+.ds-sidebar { width: 232px; display: flex; flex-direction: column; gap: var(--sp-1); }
+.ds-sidebar .sidebar__logo .icon { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.ds-slot { position: relative; width: 240px; height: 56px; border: 1px solid var(--c-border); border-radius: var(--r-md); background: var(--c-surface); }
+.ds-overlays { align-items: stretch; }
+.ds-overlays .drawer, .ds-overlays .modal, .ds-overlays .palette { position: relative; inset: auto; top: auto; left: auto; right: auto; bottom: auto; z-index: auto; transform: none; animation: none; max-height: none; box-shadow: var(--shadow-lg); border: 1px solid var(--c-border); }
+.ds-overlays .drawer { width: 380px; height: 520px; border-radius: var(--r-xl); overflow: hidden; }
+.ds-overlays .drawer__body { flex: 1; overflow: hidden; }
+.ds-overlays .modal { width: 400px; }
+.ds-overlays .palette { width: 420px; }
+.ds-overlays .proto-toast { position: static; transform: none; opacity: 1; max-width: 420px; }
+
+.ds-foot { margin-top: var(--sp-10); padding-top: var(--sp-5); border-top: 1px solid var(--c-border); color: var(--c-text-muted); font-size: var(--fs-sm); }
+.ds-foot a { color: var(--c-primary-700); }

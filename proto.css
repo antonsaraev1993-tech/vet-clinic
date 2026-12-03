@@ -154,3 +154,4 @@ button.appt.appt--done:hover { background: var(--c-surface-sunken); }
 .guide__hero b { color: #fff; font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--fw-semibold); }
 .guide__hero button { height: 28px; padding: 0 var(--sp-3); border: 0; border-radius: var(--r-md); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: var(--fs-sm); cursor: pointer; }
 .guide__hero button:hover { background: rgba(255,255,255,.2); }
+.hero-pick__links { display: flex; gap: var(--sp-6); margin-top: var(--sp-8); } .hero-pick__links .hero-pick__back { margin-top: 0; }

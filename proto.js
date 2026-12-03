@@ -313,7 +313,7 @@ function pickScreen() {
         <span class="hero-card__cta">Играть ${icon('chevRight')}</span>
       </button>`;
     }).join('')}</div>
-    <a class="hero-pick__back" href="https://antonkostylev.com/projects/vet-clinic.html">← Вернуться к кейсу</a>
+    <div class="hero-pick__links"><a class="hero-pick__back" href="https://antonkostylev.com/projects/vet-clinic.html">← Вернуться к кейсу</a><a class="hero-pick__back" href="kit.html">Дизайн-система панели →</a></div>
   </main>`;
 }
 function guide() {
