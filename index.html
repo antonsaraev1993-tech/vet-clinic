@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Лапа · интерактивный прототип карточки пациента</title>
+<meta name="description" content="Интерактивный прототип веб-панели ветклиники: сценарии врача и администратора. Учебный концепт Антона Костылева.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F766E'/%3E%3Cg fill='white'%3E%3Ccircle cx='8.2' cy='13.6' r='2.6'/%3E%3Ccircle cx='12.9' cy='8.6' r='2.6'/%3E%3Ccircle cx='19.1' cy='8.6' r='2.6'/%3E%3Ccircle cx='23.8' cy='13.6' r='2.6'/%3E%3Cpath d='M16 15.2c-3.3 0-6.3 3.6-6.3 6.6 0 1.9 1.4 3.1 3.2 3.1 1.1 0 1.9-.55 3.1-.55s2 .55 3.1.55c1.8 0 3.2-1.2 3.2-3.1 0-3-3-6.6-6.3-6.6Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css?v=1">
+<link rel="stylesheet" href="components.css?v=4">
+<link rel="stylesheet" href="proto.css?v=2">
+</head>
+<body>
+<div id="root"></div>
+<div id="proto-layer"></div>
+<div id="proto-toast" class="proto-toast" role="status" aria-live="polite"></div>
+<div id="proto-small" class="proto-small" hidden>
+  <div class="proto-small__box">
+    <h1>Прототип рассчитан на компьютер</h1>
+    <p>Панель сделана для экрана клиники шириной от 1280 px. На телефоне интерфейс будет мелким.</p>
+    <button class="btn btn--primary" onclick="document.getElementById('proto-small').hidden = true">Всё равно открыть</button>
+    <a class="btn btn--text" href="https://antonkostylev.com/projects/vet-clinic.html">← Вернуться к кейсу</a>
+  </div>
+</div>
+<script>window.VET_PROTO = true;</script>
+<script src="app.js?v=3"></script>
+<script src="proto.js?v=5"></script>
+</body>
+</html>
